@@ -1,0 +1,8 @@
+.vscode/**
+.gitignore
+**/*.vsix
+**/*.md~
+**/*.ts
+**/*.tsx
+**/*.map
+**/node_modules/**

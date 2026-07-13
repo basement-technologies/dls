@@ -1,0 +1,111 @@
+{
+  "Set value": {
+    "scope": "douglang",
+    "prefix": "set",
+    "body": "set ${1:value}",
+    "description": "Set value at current index"
+  },
+  "Add to value": {
+    "scope": "douglang",
+    "prefix": "+set",
+    "body": "+set ${1:value}",
+    "description": "Add to value at current index"
+  },
+  "Subtract from value": {
+    "scope": "douglang",
+    "prefix": "-set",
+    "body": "-set ${1:value}",
+    "description": "Subtract from value at current index"
+  },
+  "Multiply value": {
+    "scope": "douglang",
+    "prefix": "*set",
+    "body": "*set ${1:value}",
+    "description": "Multiply value at current index"
+  },
+  "Divide value": {
+    "scope": "douglang",
+    "prefix": "/set",
+    "body": "/set ${1:value}",
+    "description": "Divide value at current index"
+  },
+  "Modulo value": {
+    "scope": "douglang",
+    "prefix": "%set",
+    "body": "%set ${1:value}",
+    "description": "Modulo value at current index"
+  },
+  "Text-to-speech": {
+    "scope": "douglang",
+    "prefix": "tts",
+    "body": "tts \"${1:text}\"",
+    "description": "Speak text"
+  },
+  "Text-to-speech overlap": {
+    "scope": "douglang",
+    "prefix": "ttss",
+    "body": "ttss \"${1:text}\"",
+    "description": "Speak text with overlap"
+  },
+  "Loop": {
+    "scope": "douglang",
+    "prefix": "loop",
+    "body": [
+      "loop [",
+      "\t${1:body}",
+      "]"
+    ],
+    "description": "Loop"
+  },
+  "Break (gouD)": {
+    "scope": "douglang",
+    "prefix": "goud",
+    "body": "gouD",
+    "description": "Break from loop"
+  },
+  "Prediction (if/else)": {
+    "scope": "douglang",
+    "prefix": "prediction",
+    "body": [
+      "prediction (${1:condition}) [",
+      "\tBelievers win [",
+      "\t\t${2:body}",
+      "\t]",
+      "\tDoubters win [",
+      "\t\t${3:body}",
+      "\t]",
+      "]"
+    ],
+    "description": "Prediction"
+  },
+  "Prediction (if only)": {
+    "scope": "douglang",
+    "prefix": "prediction-if",
+    "body": [
+      "prediction (${1:condition}) [",
+      "\tBelievers win [",
+      "\t\t${2:body}",
+      "\t]",
+      "]"
+    ],
+    "description": "Believers only"
+  },
+  "Rigged call": {
+    "scope": "douglang",
+    "prefix": "rigged",
+    "body": "Rigged \"${1:function}\" (${2:args})",
+    "description": "Call external function via Rigged"
+  },
+  "Reset index (Bald)": {
+    "scope": "douglang",
+    "prefix": "bald",
+    "body": "Bald",
+    "description": "Reset index to 0"
+  },
+  "Comment block": {
+    "scope": "douglang",
+    "prefix": "comment",
+    "body": "D: ${1:comment} :D",
+    "description": "Comment"
+  }
+}

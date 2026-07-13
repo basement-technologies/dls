@@ -1,0 +1,42 @@
+{
+  "name": "douglang-language-support",
+  "displayName": "Douglang Language Support",
+  "description": "Language support for the best programming language to ever grace this world, Douglang.",
+  "version": "1.0.0",
+  "publisher": "basement-technologies",
+  "repository": {
+	"type": "git",
+	"url": "https://github.com/basement-technologies/dls"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "douglang",
+        "aliases": ["Douglang", "douglang", "Doug"],
+        "extensions": [".doug"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "douglang",
+        "scopeName": "source.doug",
+        "path": "./syntaxes/doug.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "douglang",
+        "path": "./snippets/doug.code-snippets"
+      }
+    ]
+  },
+  "icon": "icon.png"
+}

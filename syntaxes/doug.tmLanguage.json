@@ -1,0 +1,96 @@
+{
+  "name": "Douglang",
+  "scopeName": "source.doug",
+  "fileTypes": ["doug"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#doug-notation" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.doug",
+          "begin": "D:",
+          "end": ":D"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.doug",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.doug", "match": "\\\\." }
+          ]
+        },
+        {
+          "name": "string.quoted.single.doug",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            { "name": "constant.character.escape.doug", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.doug",
+          "match": "\\b[0-9]+\\.[0-9]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.doug",
+          "match": "\\b[0-9]+\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        { "name": "keyword.control.doug", "match": "\\bgouD\\b" },
+        { "name": "keyword.control.doug", "match": "\\bloop\\b" },
+        { "name": "keyword.control.doug", "match": "\\bprediction\\b" },
+        { "name": "keyword.control.doug", "match": "\\bBelievers\\b" },
+        { "name": "keyword.control.doug", "match": "\\bDoubters\\b" },
+        { "name": "keyword.control.doug", "match": "\\bwin\\b" },
+        { "name": "keyword.other.doug", "match": "\\bRigged\\b" },
+        { "name": "keyword.other.doug", "match": "\\bBald\\b" },
+        { "name": "keyword.operator.doug", "match": "\\bttss\\b" },
+        { "name": "keyword.operator.doug", "match": "\\btts\\b" },
+        { "name": "keyword.operator.doug", "match": "\\bset\\b" },
+        { "name": "keyword.operator.doug", "match": "\\+set\\b" },
+        { "name": "keyword.operator.doug", "match": "\\-set\\b" },
+        { "name": "keyword.operator.doug", "match": "\\*set\\b" },
+        { "name": "keyword.operator.doug", "match": "/set\\b" },
+        { "name": "keyword.operator.doug", "match": "%set\\b" }
+      ]
+    },
+    "doug-notation": {
+      "patterns": [
+        {
+          "name": "keyword.other.doug",
+          "match": "\\b(?:Doug)+\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        { "name": "keyword.operator.comparison.doug", "match": "=" },
+        { "name": "keyword.operator.comparison.doug", "match": "!=" },
+        { "name": "keyword.operator.comparison.doug", "match": ">" },
+        { "name": "keyword.operator.comparison.doug", "match": "<" },
+        { "name": "keyword.operator.comparison.doug", "match": ">=" },
+        { "name": "keyword.operator.comparison.doug", "match": "<=" },
+        { "name": "punctuation.definition.group.doug", "match": "[\\(\\)]" },
+        { "name": "punctuation.definition.block.doug", "match": "[\\[\\]]" }
+      ]
+    }
+  }
+}
