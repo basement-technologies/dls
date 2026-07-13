@@ -3,7 +3,7 @@
   "displayName": "Douglang Language Support",
   "description": "Language support for the best programming language to ever grace this world, Douglang.",
   "version": "1.0.0",
-  "publisher": "basement-technologies",
+  "publisher": "soap-phia",
   "repository": {
 	"type": "git",
 	"url": "https://github.com/basement-technologies/dls"
