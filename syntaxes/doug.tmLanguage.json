@@ -54,7 +54,7 @@
     },
     "keywords": {
       "patterns": [
-        { "name": "keyword.control.doug", "match": "\\bgouD\\b" },
+        { "name": "keyword.control.doug", "match": "\\bguoD\\b" },
         { "name": "keyword.control.doug", "match": "\\bloop\\b" },
         { "name": "keyword.control.doug", "match": "\\bprediction\\b" },
         { "name": "keyword.control.doug", "match": "\\bBelievers\\b" },

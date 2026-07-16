@@ -57,10 +57,10 @@
     ],
     "description": "Loop"
   },
-  "Break (gouD)": {
+  "Break (guoD)": {
     "scope": "douglang",
-    "prefix": "goud",
-    "body": "gouD",
+    "prefix": "guod",
+    "body": "guoD",
     "description": "Break from loop"
   },
   "Prediction (if/else)": {
