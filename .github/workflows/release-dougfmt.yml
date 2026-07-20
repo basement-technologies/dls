@@ -56,15 +56,32 @@ jobs:
               with:
                   path: artifacts
 
+            - name: Flatten artifacts
+              run: |
+                  mkdir -p release-assets
+                  cd artifacts
+                  for dir in */; do
+                      name="${dir%/}"
+                      if [[ "$name" == *.exe ]]; then
+                          src="$dir/dougfmt.exe"
+                      else
+                          src="$dir/dougfmt"
+                      fi
+                      cp "$src" "../release-assets/$name"
+                  done
+                  ls -la ../release-assets
+
             - name: Determine version
               id: version
+              env:
+                  REF_NAME: ${{ github.ref_name }}
               run: |
                   if [[ "${{ github.ref }}" == refs/tags/dougfmt-v* ]]; then
-                    echo "tag=${github.ref_name}" >> $GITHUB_OUTPUT
-                    echo "version=${github.ref_name#dougfmt-v}" >> $GITHUB_OUTPUT
+                      echo "tag=${REF_NAME}" >> $GITHUB_OUTPUT
+                      echo "version=${REF_NAME#dougfmt-v}" >> $GITHUB_OUTPUT
                   else
-                    echo "tag=dougfmt-v${{ inputs.version }}" >> $GITHUB_OUTPUT
-                    echo "version=${{ inputs.version }}" >> $GITHUB_OUTPUT
+                      echo "tag=dougfmt-v${{ inputs.version }}" >> $GITHUB_OUTPUT
+                      echo "version=${{ inputs.version }}" >> $GITHUB_OUTPUT
                   fi
 
             - name: Create Release
@@ -74,5 +91,5 @@ jobs:
                   name: "dougfmt v${{ steps.version.outputs.version }}"
                   draft: false
                   prerelease: false
-                  files: artifacts/**/*
+                  files: release-assets/*
                   fail_on_unmatched_files: true
