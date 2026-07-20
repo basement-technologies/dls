@@ -1,0 +1,13 @@
+[package]
+name = "dougfmt"
+version = "1.0.0"
+edition = "2024"
+description = "Code formatter for Douglang (.doug files)"
+
+[[bin]]
+name = "dougfmt"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+glob = "0.3"

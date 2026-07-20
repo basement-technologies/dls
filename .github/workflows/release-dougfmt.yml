@@ -1,0 +1,78 @@
+name: Release dougfmt
+
+on:
+    workflow_dispatch:
+        inputs:
+            version:
+                description: "Release version"
+                required: true
+    push:
+        tags:
+            - "dougfmt-v*"
+
+jobs:
+    build:
+        name: Build dougfmt ${{ matrix.target }}
+        runs-on: ${{ matrix.os }}
+        strategy:
+            matrix:
+                include:
+                    - target: x86_64-pc-windows-msvc
+                      os: windows-latest
+                      ext: .exe
+                    - target: x86_64-unknown-linux-gnu
+                      os: ubuntu-latest
+                      ext: ""
+                    - target: aarch64-apple-darwin
+                      os: macos-latest
+                      ext: ""
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: dtolnay/rust-toolchain@stable
+              with:
+                  targets: ${{ matrix.target }}
+
+            - run: cargo build --release --target ${{ matrix.target }}
+              working-directory: dls/dougfmt
+
+            - name: Upload artifact
+              uses: actions/upload-artifact@v4
+              with:
+                  name: dougfmt-${{ matrix.target }}${{ matrix.ext }}
+                  path: dls/dougfmt/target/${{ matrix.target }}/release/dougfmt${{ matrix.ext }}
+                  if-no-files-found: error
+
+    release:
+        name: Create Release
+        needs: build
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+
+        steps:
+            - uses: actions/download-artifact@v4
+              with:
+                  path: artifacts
+
+            - name: Determine version
+              id: version
+              run: |
+                  if [[ "${{ github.ref }}" == refs/tags/dougfmt-v* ]]; then
+                    echo "tag=${github.ref_name}" >> $GITHUB_OUTPUT
+                    echo "version=${github.ref_name#dougfmt-v}" >> $GITHUB_OUTPUT
+                  else
+                    echo "tag=dougfmt-v${{ inputs.version }}" >> $GITHUB_OUTPUT
+                    echo "version=${{ inputs.version }}" >> $GITHUB_OUTPUT
+                  fi
+
+            - name: Create Release
+              uses: softprops/action-gh-release@v2
+              with:
+                  tag_name: ${{ steps.version.outputs.tag }}
+                  name: "dougfmt v${{ steps.version.outputs.version }}"
+                  draft: false
+                  prerelease: false
+                  files: artifacts/**/*
+                  fail_on_unmatched_files: true

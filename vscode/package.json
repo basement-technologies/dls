@@ -2,7 +2,7 @@
   "name": "douglang-language-support",
   "displayName": "Douglang Language Support",
   "description": "Language support for the best programming language to ever grace this world, Douglang.",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "publisher": "soap-phia",
   "repository": {
 	"type": "git",
@@ -10,10 +10,12 @@
   },
   "license": "MIT",
   "engines": {
-    "vscode": "^1.60.0"
+    "vscode": "^1.75.0"
   },
+  "main": "./out/extension.js",
   "categories": [
-    "Programming Languages"
+    "Programming Languages",
+    "Formatters"
   ],
   "contributes": {
     "languages": [
@@ -35,12 +37,26 @@
         "path": "./syntaxes/doug.tmLanguage.json"
       }
     ],
-    "snippets": [
-      {
-        "language": "douglang",
-        "path": "./snippets/doug.code-snippets"
+    "configuration": {
+      "title": "Douglang",
+      "properties": {
+        "douglang.formatterPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the dougfmt binary. Leave empty to use 'dougfmt' from PATH."
+        }
       }
-    ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.0.0"
   },
   "icon": "icon.png"
 }

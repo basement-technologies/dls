@@ -29,14 +29,6 @@
           "patterns": [
             { "name": "constant.character.escape.doug", "match": "\\\\." }
           ]
-        },
-        {
-          "name": "string.quoted.single.doug",
-          "begin": "'",
-          "end": "'",
-          "patterns": [
-            { "name": "constant.character.escape.doug", "match": "\\\\." }
-          ]
         }
       ]
     },
@@ -57,19 +49,17 @@
         { "name": "keyword.control.doug", "match": "\\bguoD\\b" },
         { "name": "keyword.control.doug", "match": "\\bloop\\b" },
         { "name": "keyword.control.doug", "match": "\\bprediction\\b" },
-        { "name": "keyword.control.doug", "match": "\\bBelievers\\b" },
-        { "name": "keyword.control.doug", "match": "\\bDoubters\\b" },
+        { "name": "keyword.control.doug", "match": "\\bbelievers\\b" },
+        { "name": "keyword.control.doug", "match": "\\bdoubters\\b" },
         { "name": "keyword.control.doug", "match": "\\bwin\\b" },
-        { "name": "keyword.other.doug", "match": "\\bRigged\\b" },
+        { "name": "keyword.control.doug", "match": "\\bcall\\b" },
+        { "name": "keyword.other.doug", "match": "\\brigged\\b" },
         { "name": "keyword.other.doug", "match": "\\bBald\\b" },
-        { "name": "keyword.operator.doug", "match": "\\bttss\\b" },
-        { "name": "keyword.operator.doug", "match": "\\btts\\b" },
-        { "name": "keyword.operator.doug", "match": "\\bset\\b" },
-        { "name": "keyword.operator.doug", "match": "\\+set\\b" },
-        { "name": "keyword.operator.doug", "match": "\\-set\\b" },
-        { "name": "keyword.operator.doug", "match": "\\*set\\b" },
-        { "name": "keyword.operator.doug", "match": "/set\\b" },
-        { "name": "keyword.operator.doug", "match": "%set\\b" }
+        { "name": "keyword.other.doug", "match": "\\btts\\b" },
+        { "name": "keyword.other.doug", "match": "\\bttss\\b" },
+        { "name": "keyword.other.doug", "match": "\\bset\\b" },
+        { "name": "keyword.other.doug", "match": "\\bend stream\\b" },
+        { "name": "keyword.other.doug", "match": "\\bfive minute coding adventure\\b" }
       ]
     },
     "doug-notation": {
@@ -82,12 +72,25 @@
     },
     "operators": {
       "patterns": [
+        { "name": "keyword.operator.doug", "match": "\\blump\\b" },
+        { "name": "keyword.operator.doug", "match": "\\brump\\b" },
+        { "name": "keyword.operator.doug", "match": "\\bxoug\\b" },
+        { "name": "keyword.operator.doug", "match": "\\boug\\b" },
+        { "name": "keyword.operator.doug", "match": "\\baoug\\b" },
+        { "name": "keyword.operator.doug", "match": "\\bxuoD\\b" },
+        { "name": "keyword.operator.doug", "match": "\\bouoD\\b" },
+        { "name": "keyword.operator.doug", "match": "\\bauoD\\b" },
         { "name": "keyword.operator.comparison.doug", "match": "=" },
         { "name": "keyword.operator.comparison.doug", "match": "!=" },
         { "name": "keyword.operator.comparison.doug", "match": ">" },
         { "name": "keyword.operator.comparison.doug", "match": "<" },
         { "name": "keyword.operator.comparison.doug", "match": ">=" },
         { "name": "keyword.operator.comparison.doug", "match": "<=" },
+        { "name": "keyword.operator.doug", "match": "\\+" },
+        { "name": "keyword.operator.doug", "match": "-" },
+        { "name": "keyword.operator.doug", "match": "\\*" },
+        { "name": "keyword.operator.doug", "match": "/" },
+        { "name": "keyword.operator.doug", "match": "%" },
         { "name": "punctuation.definition.group.doug", "match": "[\\(\\)]" },
         { "name": "punctuation.definition.block.doug", "match": "[\\[\\]]" }
       ]
