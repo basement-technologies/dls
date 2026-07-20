@@ -35,13 +35,13 @@ jobs:
                   targets: ${{ matrix.target }}
 
             - run: cargo build --release --target ${{ matrix.target }}
-              working-directory: dls/dougfmt
+              working-directory: dougfmt
 
             - name: Upload artifact
               uses: actions/upload-artifact@v4
               with:
                   name: dougfmt-${{ matrix.target }}${{ matrix.ext }}
-                  path: dls/dougfmt/target/${{ matrix.target }}/release/dougfmt${{ matrix.ext }}
+                  path: dougfmt/target/${{ matrix.target }}/release/dougfmt${{ matrix.ext }}
                   if-no-files-found: error
 
     release:
